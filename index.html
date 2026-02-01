@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Prisma 💫</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  background:black;
+  overflow-x:hidden;
+  color:white;
+  text-align:center;
+  font-family:'Cormorant Garamond', serif;
+  scroll-behavior:smooth;
+}
+
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+
+h1, h2{
+  font-family:'Cinzel', serif;
+  letter-spacing:2px;
+}
+
+.glow{
+  color:#ff66cc;
+  text-shadow:0 0 10px #ff66cc,0 0 25px #ff1493;
+  animation:pulse 2.5s infinite ease-in-out;
+}
+
+@keyframes pulse{
+  0%{text-shadow:0 0 10px #ff66cc,0 0 25px #ff1493;}
+  50%{text-shadow:0 0 25px #ff99dd,0 0 45px #ff1493;}
+  100%{text-shadow:0 0 10px #ff66cc,0 0 25px #ff1493;}
+}
+
+button{
+  padding:15px 30px;
+  font-size:18px;
+  border-radius:30px;
+  border:none;
+  margin:15px;
+  cursor:pointer;
+  font-family:'Cinzel', serif;
+}
+
+#yes{background:#ff4da6;color:white;}
+#no{background:#444;color:white;position:relative;}
+
+#intro{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+#poemSection{
+  padding:80px 20px;
+  max-width:750px;
+  margin:auto;
+  font-size:1.4em;
+  line-height:1.9em;
+  display:none;
+}
+
+.smallNote{
+  font-family:'Great Vibes', cursive;
+  font-size:1.3em;
+  opacity:0.6;
+  margin-top:20px;
+}
+
+.hiddenContainer{
+  display:none;
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  align-items:center;
+  gap:40px;
+  background:rgba(0,0,0,0.9);
+  padding:40px;
+  border-radius:20px;
+  border:1px solid #ff66cc;
+  opacity:0;
+  transition:opacity 1.5s ease;
+}
+
+.teddy{
+  font-size:80px;
+  animation:slideIn 1.5s ease forwards;
+}
+
+@keyframes slideIn{
+  from{transform:translateX(-100px);opacity:0;}
+  to{transform:translateX(0);opacity:1;}
+}
+
+.firework{
+  position:fixed;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+  from{transform:scale(1);opacity:1;}
+  to{transform:scale(15);opacity:0;}
+}
+
+.glowBurst{
+  animation:flash 1.2s ease;
+}
+
+@keyframes flash{
+  0%{background:black;}
+  50%{background:#330022;}
+  100%{background:black;}
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div id="intro">
+  <h1>The universe was quiet tonight…</h1>
+  <h1>Until one name changed everything.</h1>
+  <h1><span class="glow">Prisma</span></h1>
+  <h1>Will you be my Valentine? 💫</h1>
+  <button id="yes" onclick="startCelebration()">Yes 💖</button>
+  <button id="no" onmouseover="moveNo()">No 😏</button>
+</div>
+
+<div id="poemSection">
+  <h2>✨ A Moment Written in the Stars ✨</h2>
+  <p id="typedPoem"></p>
+  <h3>📸 If this made you smile…</h3>
+  <p>Take a screenshot and send it to Baraka.</p>
+  <div class="smallNote">(tap the screen 5 times…)</div>
+</div>
+
+<div class="hiddenContainer" id="secretBox">
+  <div>
+    🌌 Even the quiet stars agree.<br>
+    Baraka chose you.
+  </div>
+  <div class="teddy">🧸🎀</div>
+</div>
+
+<script>
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let stars=[];
+for(let i=0;i<250;i++){
+  stars.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*1.5,
+    alpha:Math.random(),
+    dAlpha:Math.random()*0.02
+  });
+}
+
+function drawStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  stars.forEach(s=>{
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle="rgba(255,255,255,"+s.alpha+")";
+    ctx.fill();
+    s.alpha+=s.dAlpha;
+    if(s.alpha<=0||s.alpha>=1)s.dAlpha*=-1;
+  });
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+// Shooting star
+setInterval(()=>{
+  ctx.beginPath();
+  ctx.moveTo(Math.random()*canvas.width,0);
+  ctx.lineTo(Math.random()*canvas.width,200);
+  ctx.strokeStyle="white";
+  ctx.stroke();
+},4000);
+
+// Move No
+function moveNo(){
+  const btn=document.getElementById("no");
+  btn.style.position="absolute";
+  btn.style.left=Math.random()*window.innerWidth+"px";
+  btn.style.top=Math.random()*window.innerHeight+"px";
+}
+
+// Fireworks
+function firework(){
+  for(let i=0;i<20;i++){
+    let f=document.createElement("div");
+    f.className="firework";
+    f.style.left=Math.random()*window.innerWidth+"px";
+    f.style.top=Math.random()*window.innerHeight+"px";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1000);
+  }
+}
+
+const poemText=`
+The stars were quiet tonight,
+like they knew something was about to change.
+
+And then you said yes.
+
+Suddenly the sky felt closer,
+the universe leaned in,
+and somewhere between chance and destiny…
+I found you.
+
+Prisma,
+if love were light,
+you’d be the brightest thing in my galaxy.
+
+And maybe one day,
+when someone asks how this story began,
+we’ll smile and say —
+it started with a question,
+and a little courage from Baraka.
+`;
+
+let i=0;
+function typeWriter(){
+  if(i<poemText.length){
+    document.getElementById("typedPoem").innerHTML+=poemText.charAt(i);
+    i++;
+    setTimeout(typeWriter,28);
+  }else{
+    document.body.classList.add("glowBurst");
+  }
+}
+
+function startCelebration(){
+  firework();
+  document.getElementById("poemSection").style.display="block";
+  document.getElementById("poemSection").scrollIntoView({behavior:"smooth"});
+  typeWriter();
+}
+
+// Secret 5 taps
+let tapCount=0;
+document.body.addEventListener("click",()=>{
+  tapCount++;
+  if(tapCount===5){
+    const box=document.getElementById("secretBox");
+    box.style.display="flex";
+    setTimeout(()=>box.style.opacity="1",50);
+  }
+});
+</script>
+
+</body>
+  </html>
